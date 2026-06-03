@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="ESP32 Firmware">
+  <div class="container-narrow">
+    <a href="/projects" class="back">← All work</a>
+    <p class="eyebrow">Embedded · Team Plus IT</p>
+    <h1>ESP32 Firmware (WheelTurtle &amp; BrakeTurtle)</h1>
+
+    <div class="meta">
+      <div><span>Stack</span><strong>C++, ESP32-S3, NimBLE, Arduino IDE</strong></div>
+      <div><span>Role</span><strong>Software Developer</strong></div>
+    </div>
+
+    <h2>What it does</h2>
+    <p>
+      Embedded firmware for the ESP32-S3 microcontrollers inside WheelTurtle and BrakeTurtle
+      racing sensors. The firmware reads sensor data, exposes it over Bluetooth Low Energy
+      to companion apps, and supports over-the-air firmware updates.
+    </p>
+
+    <h2>What I contributed</h2>
+    <ul>
+      <li>BLE GATT services and characteristic implementations using NimBLE</li>
+      <li>OTA update flow including version checking, partition handling, and reboot</li>
+      <li>Partition scheme configuration for app, OTA and storage partitions</li>
+      <li>Compiling, flashing and deploying firmware versions to test and production devices</li>
+    </ul>
+
+    <h2>One technical challenge</h2>
+    <p>
+      Debugging an I2C initialisation failure on a sensor module that left the device LED stuck
+      on white at boot. I traced the issue from the visible symptom (the LED) back through the
+      initialisation sequence, identified that the I2C bus wasn't coming up cleanly, and worked
+      out a fix that handled the failure path properly. Without it the device looked dead even
+      though most of the firmware was running fine.
+    </p>
+
+    <h2>What I learned</h2>
+    <p>
+      Firmware bugs are different from web bugs. There is no console.log you can rely on, the
+      feedback loop is slower (compile, flash, watch the device), and a misread datasheet can
+      cost you half a day. The same careful systematic debugging approach works, you just need
+      more patience.
+    </p>
+  </div>
+</Layout>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: var(--ink);
+    border-bottom: 1px solid transparent;
+  }
+  .back:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    margin: 2rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .meta > div { display: flex; flex-direction: column; gap: 0.25rem; }
+  .meta span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+  .meta strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    font-variation-settings: "SOFT" 100, "opsz" 18;
+  }
+  @media (max-width: 600px) {
+    .meta { grid-template-columns: 1fr; gap: 0.75rem; }
+  }
+</style>

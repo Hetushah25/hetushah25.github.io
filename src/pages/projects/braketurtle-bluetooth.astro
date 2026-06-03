@@ -1,0 +1,92 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="BrakeTurtle Web Bluetooth App">
+  <div class="container-narrow">
+    <a href="/projects" class="back">← All work</a>
+    <p class="eyebrow">Web App · Team Plus IT</p>
+    <h1>BrakeTurtle Web Bluetooth App</h1>
+
+    <div class="meta">
+      <div><span>Stack</span><strong>JavaScript, Web Bluetooth API, BLE GATT, HTML/CSS</strong></div>
+      <div><span>Role</span><strong>Software Developer</strong></div>
+    </div>
+
+    <h2>What it does</h2>
+    <p>
+      A browser-based web app that pairs with BrakeTurtle ESP32 devices over Bluetooth Low
+      Energy and reads real-time data from them. Runs entirely in the browser, no native app
+      needed, using the Web Bluetooth API.
+    </p>
+
+    <h2>What I built</h2>
+    <ul>
+      <li>The Web Bluetooth pairing and connection flow</li>
+      <li>BLE GATT service discovery and characteristic reads</li>
+      <li>Real-time data display in the UI as values stream in from the device</li>
+      <li>Reconnection handling for when the device drops out of range</li>
+    </ul>
+
+    <h2>One technical challenge</h2>
+    <p>
+      BLE handshake debugging. The device wasn't advertising correctly to the browser, and the
+      issue turned out to be a missing addServiceUUID call on the firmware side. I traced the
+      problem by capturing the actual logs from both sides, working through the BLE
+      advertising sequence with AI tools, and identifying where the configuration was off.
+    </p>
+
+    <h2>What I learned</h2>
+    <p>
+      Browser BLE is full of platform quirks (Chrome on Android behaves differently to Chrome
+      on desktop, Safari doesn't support it at all). Designing the UX so users hit those edge
+      cases gracefully is as much of the work as the code itself.
+    </p>
+  </div>
+</Layout>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: var(--ink);
+    border-bottom: 1px solid transparent;
+  }
+  .back:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    margin: 2rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .meta > div { display: flex; flex-direction: column; gap: 0.25rem; }
+  .meta span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+  .meta strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    font-variation-settings: "SOFT" 100, "opsz" 18;
+  }
+  @media (max-width: 600px) {
+    .meta { grid-template-columns: 1fr; gap: 0.75rem; }
+  }
+</style>

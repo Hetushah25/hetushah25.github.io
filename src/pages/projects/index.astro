@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+---
+
+<Layout title="Work, Hetanshi Shah">
+  <p class="eyebrow">Work</p>
+  <h1>Things I've built.</h1>
+  <p class="lede">
+    A selection of work I've shipped, mostly through my role at Team Plus IT
+    (published with permission).
+  </p>
+
+  <ProjectCard
+    title="WheelTurtle OTA Firmware Update Server"
+    summary="Production Node.js server that delivers over-the-air firmware updates to live ESP32 devices in the field. Architecture designed in collaboration with AI tools, deployed to a Linux VPS."
+    stack={["Node.js", "JavaScript", "REST API", "Linux VPS", "PM2"]}
+    link="/projects/wheelturtle-ota"
+  />
+
+  <ProjectCard
+    title="BrakeTurtle Web Bluetooth App"
+    summary="A web application that communicates in real time with ESP32 devices over Bluetooth Low Energy using the Web Bluetooth API."
+    stack={["JavaScript", "Web Bluetooth API", "BLE GATT", "HTML/CSS"]}
+    link="/projects/braketurtle-bluetooth"
+  />
+
+  <ProjectCard
+    title="ESP32 Firmware (WheelTurtle & BrakeTurtle)"
+    summary="Embedded firmware in C++ for ESP32-S3 devices, including BLE GATT services, OTA update flow and partition scheme configuration."
+    stack={["C++", "ESP32", "NimBLE", "Arduino IDE"]}
+    link="/projects/esp32-firmware"
+  />
+</Layout>
+
+<style>
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+  .lede { font-size: 1.1rem; color: var(--charcoal); margin-bottom: 2.5rem; max-width: 620px; }
+</style>

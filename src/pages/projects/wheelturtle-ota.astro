@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="WheelTurtle OTA Firmware Update Server">
+  <div class="container-narrow">
+    <a href="/projects" class="back">← All work</a>
+    <p class="eyebrow">Production · Team Plus IT</p>
+    <h1>WheelTurtle OTA Firmware Update Server</h1>
+
+    <div class="meta">
+      <div><span>Stack</span><strong>Node.js, REST API, Linux VPS, PM2</strong></div>
+      <div><span>Role</span><strong>Software Developer</strong></div>
+      <div><span>Status</span><strong>In production</strong></div>
+    </div>
+
+    <h2>What it does</h2>
+    <p>
+      The OTA server delivers firmware updates to WheelTurtle racing sensors (ESP32 devices)
+      over the internet. Devices connect to the server, check whether a newer firmware version
+      is available, and download and install the update without needing to be physically reflashed.
+    </p>
+
+    <h2>What I built</h2>
+    <p>I originally developed the backend OTA server, including:</p>
+    <ul>
+      <li>The REST API endpoints devices call to check for and download updates</li>
+      <li>The file management system that stores and serves versioned firmware binaries</li>
+      <li>An admin dashboard for uploading new firmware versions and tracking device activity</li>
+      <li>Deployment to a Linux VPS with PM2 for process management</li>
+    </ul>
+
+    <h2>One technical challenge</h2>
+    <p>
+      Coordinating the handshake between the firmware running on the device and the server
+      so that updates were reliable, recoverable, and didn't brick a device mid-update. I worked
+      through this by reading the ESP32 OTA documentation, talking through edge cases with AI
+      tools, and iterating with the firmware side until the flow held up under interrupted
+      network conditions.
+    </p>
+
+    <h2>What I'd do differently</h2>
+    <p>
+      Next iteration would add automated rollback if a device fails to boot after an update,
+      and a staged rollout system so updates could go to 5 percent of devices before the rest.
+    </p>
+  </div>
+</Layout>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: var(--ink);
+    border-bottom: 1px solid transparent;
+  }
+  .back:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1.25rem 0;
+    margin: 2rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .meta > div { display: flex; flex-direction: column; gap: 0.25rem; }
+  .meta span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+  .meta strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    font-variation-settings: "SOFT" 100, "opsz" 18;
+  }
+  @media (max-width: 600px) {
+    .meta { grid-template-columns: 1fr; gap: 0.75rem; }
+  }
+</style>

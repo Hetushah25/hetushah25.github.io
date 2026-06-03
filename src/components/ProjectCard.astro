@@ -1,0 +1,93 @@
+---
+const { title, summary, stack, link } = Astro.props;
+---
+
+<a href={link} class="project-card">
+  <div class="card-inner">
+    <h3>{title}</h3>
+    <p>{summary}</p>
+    <div class="stack">
+      {stack.map((tech) => <span class="tag">{tech}</span>)}
+    </div>
+    <span class="read-more">Read more <span class="arrow">→</span></span>
+  </div>
+</a>
+
+<style>
+  .project-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--cream-warm);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    margin-bottom: 1.25rem;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s ease,
+                border-color 0.25s ease,
+                background 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--terracotta);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px -12px rgba(45, 38, 32, 0.18);
+    border-color: var(--terracotta-soft);
+    background: #F8F2E4;
+  }
+  .project-card:hover::before { transform: scaleY(1); }
+
+  .card-inner h3 {
+    margin: 0 0 0.6rem 0;
+    color: var(--charcoal);
+    font-size: 1.35rem;
+    font-variation-settings: "SOFT" 90, "opsz" 28;
+    font-weight: 500;
+  }
+  .card-inner p {
+    margin: 0 0 1rem 0;
+    color: var(--ink);
+    font-size: 0.98rem;
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--terracotta);
+    font-weight: 600;
+  }
+  .arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+  .project-card:hover .arrow { transform: translateX(3px); }
+</style>

@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contact, Hetanshi Shah">
+  <div class="container-narrow">
+    <p class="eyebrow">Contact</p>
+    <h1>Say hello.</h1>
+    <p class="lede">
+      The best way to reach me is email. I usually reply within a day. Open to remote roles
+      across Australia and to relocation.
+    </p>
+
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:hetanshi250803@gmail.com">
+        <span class="contact-label">Email</span>
+        <strong>hetanshi250803@gmail.com</strong>
+      </a>
+      <a class="contact-card" href="https://linkedin.com/in/hetanshi-shah-04b751230" target="_blank" rel="noopener">
+        <span class="contact-label">LinkedIn</span>
+        <strong>hetanshi-shah</strong>
+      </a>
+      <a class="contact-card" href="https://github.com/Hetushah25" target="_blank" rel="noopener">
+        <span class="contact-label">GitHub</span>
+        <strong>Hetushah25</strong>
+      </a>
+    </div>
+
+    <p class="footnote">Based in Canberra, ACT.</p>
+  </div>
+</Layout>
+
+<style>
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+  .lede { font-size: 1.15rem; color: var(--charcoal); margin-bottom: 2.5rem; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--cream-warm);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--charcoal);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .contact-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--terracotta-soft);
+    background: #F8F2E4;
+  }
+  .contact-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+  .contact-card strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.15rem;
+    font-variation-settings: "SOFT" 100, "opsz" 24;
+  }
+  .footnote { color: var(--ink-soft); font-size: 0.95rem; }
+</style>

@@ -1,0 +1,231 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+---
+
+<Layout title="Hetanshi Shah, Software Developer">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Software Developer · Canberra</p>
+      <h1>
+        Hi, I'm <span class="highlight">Hetanshi
+          <svg class="underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 8 Q 50 2, 100 6 T 198 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </span>.
+      </h1>
+      <p class="hero-lede">
+        I build backend services in Node.js, embedded firmware in C++ for ESP32 devices,
+        and web apps that talk to those devices over Bluetooth. I also work with SQL,
+        Python and Power BI on the data side.
+      </p>
+      <p>
+        AI tools (Claude, ChatGPT, GitHub Copilot) sit inside my daily workflow, not next
+        to it. They're a design partner I prompt with real code and real logs, and the
+        software I ship is faster and better because of it.
+      </p>
+      <p>
+        Open to backend developer and data developer roles, including remote across
+        Australia.
+      </p>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-frame">
+        <!-- TO ADD YOUR PHOTO: save your image as photo.jpg in /public/images/, then change src below from photo.svg to photo.jpg. Use a portrait crop, ideally 4:5 ratio. -->
+        <img src="/images/profile.jpg" alt="Hetanshi Shah" />
+      </div>
+      <div class="photo-tag">
+        <span>Currently shipping</span>
+        <strong>WheelTurtle OTA</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <a href="/projects" class="section-link">View all →</a>
+    </div>
+
+    <ProjectCard
+      title="WheelTurtle OTA Firmware Update Server"
+      summary="Production Node.js server that delivers over-the-air firmware updates to live ESP32 devices in the field. Architecture designed in collaboration with AI tools, deployed to a Linux VPS."
+      stack={["Node.js", "JavaScript", "REST API", "Linux VPS", "PM2"]}
+      link="/projects/wheelturtle-ota"
+    />
+
+    <ProjectCard
+      title="BrakeTurtle Web Bluetooth App"
+      summary="A web application that communicates in real time with ESP32 devices over Bluetooth Low Energy using the Web Bluetooth API."
+      stack={["JavaScript", "Web Bluetooth API", "BLE GATT", "HTML/CSS"]}
+      link="/projects/braketurtle-bluetooth"
+    />
+
+    <ProjectCard
+      title="ESP32 Firmware (WheelTurtle & BrakeTurtle)"
+      summary="Embedded firmware in C++ for ESP32-S3 devices, including BLE GATT services, OTA update flow and partition scheme configuration."
+      stack={["C++", "ESP32", "NimBLE", "Arduino IDE"]}
+      link="/projects/esp32-firmware"
+    />
+  </section>
+
+  <section class="currently">
+    <h2>Currently</h2>
+    <ul class="currently-list">
+      <li><span class="dot dot-terra"></span>Building backend services and firmware at <strong>Team Plus IT</strong></li>
+      <li><span class="dot dot-sage"></span>Recently graduated with a Bachelor of Business Informatics from <strong>University of Canberra</strong></li>
+      <li><span class="dot dot-gold"></span>Learning <strong>Java &amp; Spring Boot</strong> on the side</li>
+      <li><span class="dot dot-terra"></span>Reading more about data warehousing and BI architecture</li>
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+    margin-bottom: 4rem;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+  .hero-text h1 {
+    margin-bottom: 1.5rem;
+  }
+  .highlight {
+    position: relative;
+    color: var(--terracotta);
+    font-style: italic;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+    white-space: nowrap;
+  }
+  .underline {
+    position: absolute;
+    left: 0;
+    bottom: -0.2em;
+    width: 100%;
+    height: 0.4em;
+    color: var(--sage);
+  }
+  .hero-lede {
+    font-size: 1.15rem;
+    color: var(--charcoal);
+  }
+
+  .hero-photo {
+    position: relative;
+  }
+  .photo-frame {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: var(--cream-warm);
+    box-shadow: 0 20px 40px -16px rgba(45, 38, 32, 0.25);
+    border: 1px solid var(--border);
+    transform: rotate(1.5deg);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .photo-frame:hover { transform: rotate(0deg); }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-tag {
+    position: absolute;
+    bottom: -22px;
+    left: -22px;
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 0.75rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    box-shadow: 0 8px 16px -6px rgba(45, 38, 32, 0.3);
+    transform: rotate(-3deg);
+  }
+  .photo-tag span {
+    display: block;
+    color: var(--terracotta-soft);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.1rem;
+  }
+  .photo-tag strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-variation-settings: "SOFT" 100, "opsz" 14;
+  }
+
+  .featured { margin-bottom: 4rem; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.5rem;
+  }
+  .section-head h2 { margin: 0; }
+  .section-link {
+    font-size: 0.95rem;
+    color: var(--ink);
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .section-link:hover {
+    color: var(--terracotta);
+    border-bottom-color: var(--terracotta);
+  }
+
+  .currently h2 { margin-bottom: 1.5rem; }
+  .currently-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 2rem;
+  }
+  .currently-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--ink);
+    margin-bottom: 0;
+    font-size: 1rem;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-terra { background: var(--terracotta); }
+  .dot-sage { background: var(--sage); }
+  .dot-gold { background: var(--gold); }
+
+  @media (max-width: 800px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .hero-photo {
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    .currently-list { grid-template-columns: 1fr; gap: 0.75rem; }
+  }
+  @media (max-width: 500px) {
+    .photo-tag { left: -10px; bottom: -14px; padding: 0.6rem 0.9rem; }
+  }
+</style>
